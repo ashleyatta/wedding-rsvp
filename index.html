@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ashley & Sathya — Wedding RSVP</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫀</text></svg>" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫀</text></svg>"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,7 +23,10 @@
         padding: 0;
       }
 
-      input, textarea, button, select {
+      input,
+      textarea,
+      button,
+      select {
         font-family: inherit;
       }
 
@@ -490,8 +496,12 @@
         margin-top: 10px;
       }
 
-      .confirm-yes { color: var(--accent); }
-      .confirm-no  { color: var(--muted); }
+      .confirm-yes {
+        color: #4a8c5c;
+      }
+      .confirm-no {
+        color: var(--accent);
+      }
 
       .btn-calendar {
         display: inline-block;
@@ -546,13 +556,11 @@
             </textPath>
           </text>
         </svg>
-        <p class="tagline" style="font-size: 0.9rem; margin-top: 10px;">invite you to celebrate with us</p>
+        <p class="tagline" style="font-size: 0.9rem; margin-top: 10px">
+          invite you to celebrate with us
+        </p>
       </div>
-      <img
-        src="image (25).png"
-        alt="Ashley & Sathya"
-        class="hero-photo"
-      />
+      <img src="image (25).png" alt="Ashley & Sathya" class="hero-photo" />
       <span class="heart">❤</span>
     </header>
 
@@ -576,7 +584,9 @@
           Hmm, that doesn't look right — check our message for the password, and
           try again!
         </p>
-        <p style="font-size: 0.875rem; color: var(--muted); margin-top: 16px;">Please respond by 30 April 2026.</p>
+        <p style="font-size: 0.875rem; color: var(--muted); margin-top: 16px">
+          Please respond by 30 April 2026.
+        </p>
       </section>
 
       <!-- Event + RSVP content (hidden until correct password) -->
@@ -670,9 +680,8 @@
                 Send RSVP
               </button>
             </div>
-
           </form>
-          <div id="confirmation-section" style="display:none"></div>
+          <div id="confirmation-section" style="display: none"></div>
         </div>
       </section>
     </main>
@@ -781,7 +790,8 @@
               ${buildEventHTML(events.church)}
               <div class="expect-inline">
                 <p class="expect-heading">What to expect</p>
-                <p class="expect-single">We're keeping it intimate — a one-hour wedding mass followed by lunch at the church canteen. Expect delicious Indian food from one of our favourite places, and a mix of cocktails and mocktails.</p>
+                <p class="expect-single">We're keeping it intimate — a one-hour wedding mass followed by lunch at the church canteen. Expect delicious Indian cuisine from one of our favourite places and cocktails specially prepared by Ashley's brother.</p>
+                <p class="expect-single" style="margin-top:8px; font-style:italic;">Dress code is smart casual.</p>
               </div>
             </div>
             <div class="event-stack-row">
@@ -789,6 +799,7 @@
               <div class="expect-inline">
                 <p class="expect-heading">What to expect</p>
                 <p class="expect-single">Come ready for a night of good food, live music and an open bar. p.s. the next day is a public holiday, so no worries about staying up late with us!</p>
+                <p class="expect-single" style="margin-top:8px; font-style:italic;">Dress code is formal, Batik encouraged.</p>
               </div>
             </div>
           </div>
@@ -803,6 +814,7 @@
               <div class="expect-inline">
                 <p class="expect-heading">What to expect</p>
                 <p class="expect-single">Come ready for a night of good food, good (live!) music and an open bar. p.s. the next day is a public holiday, so no worries about staying up late with us!</p>
+                <p class="expect-single" style="margin-top:8px; font-style:italic;">Dress code is formal, Batik encouraged.</p>
               </div>
             </div>
           </div>
@@ -858,10 +870,23 @@
 
         // Wait 1 second then show confirmation
         setTimeout(() => {
-          const churchRadio = document.querySelector('input[name="attendingChurch"]:checked');
-          const dinnerRadio = document.querySelector('input[name="attendingDinner"]:checked');
+          const churchRadio = document.querySelector(
+            'input[name="attendingChurch"]:checked',
+          );
+          const dinnerRadio = document.querySelector(
+            'input[name="attendingDinner"]:checked',
+          );
           document.getElementById("rsvp-form").style.display = "none";
-          showConfirmation(name, churchRadio ? churchRadio.value : "", dinnerRadio ? dinnerRadio.value : "");
+          document.getElementById("events-container").style.display = "none";
+          document.getElementById("expect-container").style.display = "none";
+          document.querySelector(".divider").style.display = "none";
+          document.querySelector(".form-title").textContent =
+            "Thank you for your response.";
+          showConfirmation(
+            name,
+            churchRadio ? churchRadio.value : "",
+            dinnerRadio ? dinnerRadio.value : "",
+          );
         }, 1000);
       }
       function showConfirmation(name, churchAttending, dinnerAttending) {
@@ -879,6 +904,7 @@
               <div class="event-venue">
                 <strong>Church of the Holy Spirit</strong>
                 <span>248 Upper Thomson Rd, Singapore 574371</span>
+                ${yes ? `<div style="margin-top:8px; font-style:italic;">Dress code: Smart casual</div>` : ""}
               </div>
               <p class="confirm-response ${yes ? "confirm-yes" : "confirm-no"}">
                 ${yes ? "✓ Attending" : "✗ Not attending"}
@@ -898,6 +924,7 @@
               <span>Grand Ballroom</span>
               <strong>Singapore Island Country Club (Island location)</strong>
               <span>180 Island Club Rd, Singapore 578774</span>
+              ${yes ? `<div style="margin-top:8px; font-style:italic;">Dress code: Formal, Batik encouraged</div>` : ""}
             </div>
             <p class="confirm-response ${yes ? "confirm-yes" : "confirm-no"}">
               ${yes ? "✓ Attending" : "✗ Not attending"}
@@ -907,7 +934,7 @@
 
         document.getElementById("confirmation-section").innerHTML = `
           ${eventsHtml}
-          <p class="confirm-note">Screenshot this to keep your event details handy.</p>`;
+          <p class="confirm-note">Screenshot this to keep your event details handy.<br>Please let us know if your plans change.</p>`;
         document.getElementById("confirmation-section").style.display = "block";
       }
 
@@ -915,18 +942,22 @@
         const calEvents = {
           church: {
             dtstart: "20260808T113000",
-            dtend:   "20260808T140000",
+            dtend: "20260808T140000",
             summary: "Ashley & Sathya's Wedding – Church Ceremony & Lunch",
-            location: "Church of the Holy Spirit, 248 Upper Thomson Rd, Singapore 574371",
-            description: "Join us for an intimate wedding mass followed by lunch at the church canteen."
+            location:
+              "Church of the Holy Spirit, 248 Upper Thomson Rd, Singapore 574371",
+            description:
+              "Join us for an intimate wedding mass followed by lunch at the church canteen.",
           },
           dinner: {
             dtstart: "20260809T180000",
-            dtend:   "20260809T230000",
+            dtend: "20260809T230000",
             summary: "Ashley & Sathya's Wedding – Dinner Reception",
-            location: "Grand Ballroom, Singapore Island Country Club (Island), 180 Island Club Rd, Singapore 578774",
-            description: "A night of good food, live music and an open bar. The next day is a public holiday!"
-          }
+            location:
+              "Grand Ballroom, Singapore Island Country Club (Island), 180 Island Club Rd, Singapore 578774",
+            description:
+              "A night of good food, live music and an open bar. The next day is a public holiday!",
+          },
         };
 
         const ev = calEvents[type];
@@ -944,7 +975,7 @@
           `DESCRIPTION:${ev.description}`,
           `UID:${type}-ashley-sathya-2026@wedding`,
           "END:VEVENT",
-          "END:VCALENDAR"
+          "END:VCALENDAR",
         ].join("\r\n");
 
         const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
